@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Glowzi — go / no-go brief</title>
+<meta name="description" content="Measurement-led decision brief on the Glowzi offer: demand gates, competitive field, advertiser risk, and the three paths available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B241E;        /* bottle green ground */
+  --ink-2:#123329;      /* raised panel */
+  --ink-3:#1B4034;      /* hairline / border */
+  --bone:#EDE7D6;       /* primary text */
+  --sage:#93AC9E;       /* secondary text */
+  --citron:#D6E552;     /* the signal colour — used ONLY for measured signal */
+  --amber:#E8873C;      /* fail state */
+  --jade:#5FCFA4;       /* pass state */
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--ink);color:var(--bone);font-family:var(--sans);
+  font-size:17px;line-height:1.65;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(214,229,82,.07),transparent 70%);
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+a{color:var(--citron)}
+
+/* ---------- masthead ---------- */
+.mast{padding:72px 0 40px;border-bottom:1px solid var(--ink-3)}
+.eyebrow{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sage);margin:0 0 26px
+}
+.mast h1{
+  font-size:clamp(56px,12vw,132px);line-height:.86;margin:0 0 18px;
+  font-weight:900;font-stretch:125%;letter-spacing:-.035em;
+}
+.mast h1 em{font-style:normal;color:var(--sage);display:block;font-size:.32em;font-stretch:100%;
+  font-weight:600;letter-spacing:-.01em;margin-top:16px;line-height:1.25;max-width:20ch}
+.verdict{
+  display:inline-flex;align-items:center;gap:12px;margin-top:14px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--amber);border:1px solid var(--amber);border-radius:2px;padding:9px 15px;
+}
+.verdict::before{content:"";width:7px;height:7px;background:var(--amber);border-radius:50%;flex:none}
+
+/* ---------- section furniture ---------- */
+section{padding:64px 0;border-bottom:1px solid var(--ink-3)}
+.sect-label{
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sage);margin:0 0 22px;display:flex;align-items:baseline;gap:14px
+}
+.sect-label span{color:var(--citron)}
+h2{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:0 0 20px;font-weight:800;letter-spacing:-.02em;max-width:24ch}
+h3{font-size:19px;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 18px;max-width:70ch}
+p.lede{font-size:20px;line-height:1.55;color:var(--bone)}
+strong{font-weight:700}
+.muted{color:var(--sage)}
+
+/* ---------- signature: the detection floor ---------- */
+.floor{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:3px;padding:30px 26px 22px;margin:8px 0 26px}
+.floor-cap{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--sage);margin:0 0 26px}
+.row{display:grid;grid-template-columns:132px 1fr 82px;align-items:center;gap:16px;margin-bottom:15px}
+.row-name{font-family:var(--mono);font-size:12.5px;color:var(--bone);letter-spacing:.02em}
+.track{position:relative;height:22px;background:rgba(255,255,255,.04);border-radius:2px;overflow:hidden}
+.bar{position:absolute;left:0;top:0;bottom:0;background:var(--citron);border-radius:2px}
+.bar.dim{background:var(--sage);opacity:.55}
+.bar.nil{background:var(--amber);min-width:2px}
+.row-val{font-family:var(--mono);font-size:12.5px;text-align:right;color:var(--sage)}
+.row.is-target .row-name,.row.is-target .row-val{color:var(--amber);font-weight:700}
+.floorline{position:relative;margin:26px 0 10px;border-top:1px dashed var(--amber);padding-top:10px}
+.floorline span{font-family:var(--mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--amber)}
+
+/* ---------- gates ---------- */
+.gate{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;
+  padding:20px 0;border-top:1px solid var(--ink-3)}
+.gate:last-of-type{border-bottom:1px solid var(--ink-3)}
+.gate h3{margin-bottom:5px}
+.gate p{margin:0;font-size:15.5px;color:var(--sage);max-width:62ch}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  padding:5px 11px;border-radius:2px;white-space:nowrap;border:1px solid}
+.tag.fail{color:var(--amber);border-color:var(--amber)}
+.tag.pass{color:var(--jade);border-color:var(--jade)}
+
+/* ---------- paths ---------- */
+.paths{display:grid;gap:16px;margin-top:8px}
+@media(min-width:820px){.paths{grid-template-columns:repeat(3,1fr)}}
+.path{background:var(--ink-2);border:1px solid var(--ink-3);border-radius:3px;padding:24px 22px;display:flex;flex-direction:column}
+.path.rec{border-color:var(--citron);box-shadow:0 0 0 1px rgba(214,229,82,.25)}
+.path-k{font-family:var(--mono);font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);margin-bottom:12px}
+.path.rec .path-k{color:var(--citron)}
+.path h3{font-size:21px;margin-bottom:10px}
+.path p{font-size:15px;color:var(--sage);margin-bottom:14px}
+.path .out{margin-top:auto;padding-top:14px;border-top:1px solid var(--ink-3);
+  font-family:var(--mono);font-size:12px;color:var(--bone);line-height:1.5}
+
+/* ---------- facts + asks ---------- */
+ul{margin:0 0 18px;padding-left:0;list-style:none;max-width:72ch}
+ul li{position:relative;padding-left:26px;margin-bottom:11px}
+ul li::before{content:"";position:absolute;left:6px;top:.72em;width:6px;height:1px;background:var(--citron)}
+ol{margin:0 0 18px;padding-left:0;list-style:none;counter-reset:a;max-width:72ch}
+ol li{position:relative;padding-left:38px;margin-bottom:16px;counter-increment:a}
+ol li::before{content:counter(a,decimal-leading-zero);position:absolute;left:0;top:.05em;
+  font-family:var(--mono);font-size:12px;color:var(--citron)}
+.risk{border-left:2px solid var(--amber);padding:2px 0 2px 20px;margin:0 0 20px}
+.risk p{margin-bottom:10px}
+.risk p:last-child{margin-bottom:0}
+
+table{width:100%;border-collapse:collapse;margin:0 0 18px;font-size:15px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+th,td{text-align:left;padding:11px 14px 11px 0;border-bottom:1px solid var(--ink-3);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);font-weight:400}
+td.num{font-family:var(--mono);font-size:13.5px;white-space:nowrap}
+
+footer{padding:44px 0 70px;color:var(--sage);font-size:14px}
+footer p{max-width:74ch}
+:focus-visible{outline:2px solid var(--citron);outline-offset:3px}
+@media(max-width:640px){
+  .row{grid-template-columns:96px 1fr 62px;gap:10px}
+  .row-name,.row-val{font-size:11px}
+  .gate{grid-template-columns:1fr}
+  section{padding:48px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <p class="eyebrow">Decision brief · 20 July 2026 · Stellar Yonder offers 347–360</p>
+    <h1>Glowzi<em>The offer is real, approved and uncapped. The demand is not there.</em></h1>
+    <div class="verdict">Recommend: do not build the multi-geo site yet</div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>01</span> The measurement</p>
+    <h2>Glowzi sits below Google's reporting floor in every geo we'd target.</h2>
+    <p class="lede">You asked which countries it's getting hyped in. The honest answer is none — not yet. This was measured four separate ways, by four agents working independently, and every method agreed.</p>
+
+    <div class="floor">
+      <p class="floor-cap">Brand search interest · 90-day mean · all terms measured in one shared-scale request against a live anchor</p>
+
+      <div class="row"><div class="row-name">ozempic</div><div class="track"><div class="bar" style="width:100%"></div></div><div class="row-val">anchor</div></div>
+      <div class="row"><div class="row-name">ozalyn</div><div class="track"><div class="bar dim" style="width:43%"></div></div><div class="row-val">43</div></div>
+      <div class="row"><div class="row-name">ozem+</div><div class="track"><div class="bar dim" style="width:24%"></div></div><div class="row-val">24</div></div>
+      <div class="row"><div class="row-name">osanix</div><div class="track"><div class="bar dim" style="width:5%"></div></div><div class="row-val">5</div></div>
+      <div class="row"><div class="row-name">retafit</div><div class="track"><div class="bar dim" style="width:1%"></div></div><div class="row-val">1</div></div>
+
+      <div class="floorline"><span>↓ below Google's reporting floor — no measurable volume</span></div>
+
+      <div class="row is-target"><div class="row-name">glowzi</div><div class="track"><div class="bar nil" style="width:0.6%"></div></div><div class="row-val">0–1</div></div>
+    </div>
+
+    <p class="muted" style="font-size:15px">Read that bottom row carefully. In <strong>NL, DK, SE and NO</strong>, Trends returns a literally empty timeline — Google's way of saying there is no measurable volume at all, re-confirmed on independent runs. In <strong>GB, DE and FR</strong> it registers on <strong>one or two isolated days out of ninety</strong>. There is no slope to measure, because there is no trend.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>02</span> The gates</p>
+    <h2>This is the same pre-build gate RetaFit failed. Glowzi fails it harder.</h2>
+    <p>RetaFit's post-mortem produced a five-row gate designed to catch exactly this. Running Glowzi through it today:</p>
+
+    <div class="gate">
+      <div><h3>Brand has measurable search demand</h3><p>90-day mean of 0–1 against a live anchor. Four of seven geos are below the reporting floor entirely.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Brand returns weight-loss autocomplete suggestions</h3><p>196 of 196 autocomplete probes succeeded across all seven geos. Weight-loss or supplement suggestions returned: <strong>zero</strong>. This is the cheapest and most decisive gate we have — one HTTP request, impossible to game.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Brand name is free of a commercial collision</h3><p>The entire autocomplete tail belongs to <strong>Glowzi HQ Cream</strong>, an existing skincare line — "glowzi vitamin c serum", "glowzi beauty cream price in pakistan". Typing the bare brand also pulls <strong>godzilla</strong> in DE and FR, <strong>growzilla</strong> in NL, and in Sweden <strong>glowdip replaces it entirely</strong>, filling all ten slots. That last one is the Froza→forza pattern that killed a previous offer.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Offer is at least 30 days old with EPC data</h3><p>Offers created 19 July — one day old. 30 clicks, 0 conversions, and most of those clicks are our own funnel trace. No EPC or conversion rate exists on either tier.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Commercials are workable</h3><p>All 14 offers already approved, no caps, no end date, clean 1-hop tracking, sub1/sub2 confirmed recording on the network. $80 CPA on the high tier, $45 on the low. This part is genuinely good.</p></div>
+      <div class="tag pass">Pass</div>
+    </div>
+
+    <p style="margin-top:26px">One correction worth recording, because it affects past analysis: the <code style="font-family:var(--mono);font-size:13px;color:var(--citron)">oz+</code> anchor we've used before is <strong>broken</strong>. Trends strips the plus sign, so it has been silently measuring the generic word "oz" — ounces, Dr. Oz, Wizard of Oz. Any earlier read resting on it should be re-checked. The conclusion here holds under a proper anchor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>03</span> What we'd be pointing at</p>
+    <h2>The advertiser's marketing is dirtier than anything we've promoted so far.</h2>
+    <p>This is separate from the demand question, and it's your call, not mine. But you should have it in front of you before buying a domain.</p>
+
+    <div class="risk">
+      <p><strong>Meta has already disabled Glowzi advertising Pages in DE and AT</strong> for not following its advertising standards. That's an enforcement action that already happened, not a risk forecast.</p>
+      <p>The one live GB ad set runs a <strong>fabricated GP</strong> — "Dr. Sarah David, MBChB, MRCGP" — with a signed testimonial on Glowzi creative, and spoofs <strong>WWW.TESCO.COM</strong> as its display URL across ten ads.</p>
+      <p>The advertiser's own sibling funnel carries a <strong>"Bekannt aus:" press wall — BBC, Bild, ZDF, Aftonbladet, Daily Mail — with no article behind any logo</strong>, served from the same CDN as Glowzi. The same host serves a fake <em>Höhle der Löwen</em> advertorial with invented Silvia Wollny and Frank Rosin quotes.</p>
+      <p>The checkout itself claims "100% natural ingredients" while the formula contains sucralose, and the brand's own site concedes its botanicals and probiotics carry <strong>no EFSA-authorised health claims</strong>. The "60-day money-back guarantee" on every card requires the pouch <strong>unopened and resaleable</strong>, with the customer paying return postage.</p>
+    </div>
+
+    <p>Merchant is <strong>FitSmart B.V., Amsterdam</strong> — the same operator as RetaFit. None of this stops us promoting it legally, and our own pages would carry none of it. But it means the paid traffic that would manufacture the brand demand we'd be capturing is <strong>already being switched off</strong>, which is precisely what the land-grab bet depends on.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>04</span> The competitive field</p>
+    <h2>Rankable everywhere. Worth ranking nowhere — yet.</h2>
+    <p>No geo is a kill, and no geo is easy. A single parasite network has already seeded 5–21 pages per country on hijacked pharmacy and clinic domains. Two competitor affiliate funnels — <span class="muted">theglowzi.com</span> and <span class="muted">glowzidrink.com</span> — were registered on 10 July, within the same minute, each covering all seven geos.</p>
+    <p>They are ranking top-three <strong>into an empty SERP</strong>. That is the whole picture in one line: there is supply without demand. Somebody else is making the same land-grab bet, and so far it is paying them nothing either.</p>
+    <div class="tscroll">
+      <table>
+        <tr><th>Geo</th><th>Difficulty</th><th>What's actually there</th></tr>
+        <tr><td class="num">NO</td><td class="num">Medium — best</td><td>4 parasite pages, thin SERP, no press, no consumer body</td></tr>
+        <tr><td class="num">SE</td><td class="num">Medium</td><td>5 parasite pages — but autocomplete replaces the brand with <em>glowdip</em></td></tr>
+        <tr><td class="num">NL</td><td class="num">Medium</td><td>Thinnest incumbent field at 3 pages; our best-converting market historically</td></tr>
+        <tr><td class="num">DK</td><td class="num">Medium–hard</td><td>9 parasite pages already holding every buyer-intent term</td></tr>
+        <tr><td class="num">GB</td><td class="num">Hard</td><td>Worst name collision; a 10-day-old competitor already at #2</td></tr>
+        <tr><td class="num">FR</td><td class="num">Hard</td><td>~14 parasite pharmacie-*.fr pages own the entire top 10</td></tr>
+        <tr><td class="num">DE</td><td class="num">Hard</td><td>~21 parasite pages on real clinic/Apotheke domains</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>05</span> What the data says to build instead</p>
+    <h2>Three paths. They are not equally good.</h2>
+
+    <div class="paths">
+      <div class="path">
+        <p class="path-k">Path A</p>
+        <h3>Build Glowzi as briefed</h3>
+        <p>Seven geos, multiple pages each, full engine. Roughly a day of build time — the machinery is already written and waiting.</p>
+        <p class="out">Expected: a rerun of RetaFit. We'd rank well inside an empty market and capture nothing, because there is nothing to capture.</p>
+      </div>
+      <div class="path">
+        <p class="path-k">Path B</p>
+        <h3>Scoped land-grab</h3>
+        <p>One geo only — NL or NO — five pages, priced explicitly as a bet that the merchant's paid traffic will manufacture demand later. Weekly demand tripwire, kill criterion agreed up front.</p>
+        <p class="out">Expected: 4–8 weeks of zero traffic by design. Pays off only if the advertiser's ads survive, which Meta has already started taking apart.</p>
+      </div>
+      <div class="path rec">
+        <p class="path-k">Path C · recommended</p>
+        <h3>Harvest the demand we already own</h3>
+        <p>Ozem+ pulled 685 clicks in 12 days and Osanix 134 in 8 — on live queries, right now. Our highest-CTR page type is the retailer/pharmacy page at 6.70%, and we have not built it out across those sites.</p>
+        <p class="out">Expected: this is the only one of the three with a realistic route to 2–3 sales a day in the near term.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:30px">The reason Path C wins is in the numbers we pulled from our own Search Console this afternoon. <strong>"{brand} dm" earned 69 clicks at 6.14% CTR. "{brand} kruidvat" earned 20 at 11.56%.</strong> Retailer intent — <em>is this sold at my local chain?</em> — is the highest-converting cluster we have ever measured, and it is under-built on the two properties that already rank.</p>
+    <p>The same pull retired something too. Our five TV-show fact-check pages — Dragons' Den, Höhle der Löwen, Løvens Hule, QVEMA — earned <strong>8 impressions and 0 clicks between them, across every site we have ever run</strong>. Confirmed independently: Glowzi has no TV endorsement claim attached, and autocomplete returns nothing for any TV suffix in any locale. We should stop building those pages.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>06</span> Ready to go</p>
+    <h2>What's already built and banked.</h2>
+    <p>None of the research is wasted. Whichever path you pick, this is on disk and re-usable:</p>
+    <ul>
+      <li><strong>Tracking engine complete</strong> — links table for all 14 offers with both tiers, first-touch click-id capture, masked <span class="muted">/go/</span> redirect, and the exit popup with the working 5:00 countdown, back-button hijack on organic and auto-softening on paid traffic.</li>
+      <li><strong>Exact checkout prices for all 14 funnels</strong>, copied literally with local formatting, never FX-converted. Note: the checkout runs a 50/50 A/B test and I caught DK and SE briefly serving wrongly-formatted converted prices, so any published figure needs a re-verify on the day we ship.</li>
+      <li><strong>Full product truth</strong> — 120 g pouch, 30 × 4 g scoops, 111.55 mg of actives in a 4,000 mg scoop, one-time sale with a post-purchase upsell and no rebill.</li>
+      <li><strong>A proven query-pattern library</strong> built from real Search Console data across five properties, with per-geo native vocabulary and page-type ROI.</li>
+      <li><strong>The fake assets catalogued so we never copy them</strong> — before/after sliders, stock testimonial faces, a hard-coded "726 people purchased today" that reads identically on three countries, and two contradictory customer counts on one funnel.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>07</span> Over to you</p>
+    <h2>Four decisions only you can make.</h2>
+    <ol>
+      <li><strong>Which path — A, B or C?</strong> I recommend C now, with B as a cheap parallel option if you want the Glowzi real estate reserved.</li>
+      <li><strong>Do you want me to email the AM?</strong> Everflow records no traffic terms at all for these offers — nothing permitting or forbidding SEO and review traffic, and nothing on brand bidding. That's silence, not permission. I'd also raise the brand-name collision and ask whether a cleaner brand is available. I won't contact anyone without your go.</li>
+      <li><strong>Are you comfortable pointing a domain at this advertiser</strong>, given the fake-GP ads, the Tesco impersonation and the Meta enforcement in DE/AT?</li>
+      <li><strong>If we do build: high tier or low?</strong> $80 CPA at £69.90 entry, or $45 at £44.95. The high tier needs about 56% of the low tier's conversion rate to break even, and we have no conversion data on either. My lean is the low tier for cold organic traffic — and its checkout copy is the one that correctly matches the actual label.</li>
+    </ol>
+    <p class="muted" style="font-size:15px;margin-top:26px">One more thing worth knowing: Lyvora — same operator, same checkout infrastructure — appears to have genuine search volume where Glowzi has none. I have a check running on whether it is the better target. If it is, the entire engine points at it with a one-line change.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Every figure on this page came from a live API or SERP queried on 20 July 2026 — Google Trends and autocomplete over residential exits, Search Console across five properties, the Everflow affiliate API, and geo-accurate SERPs in all seven markets. Nothing is estimated. The demand finding was verified by an independent agent that reproduced it from scratch without seeing the original work.</p>
+  </div>
+</footer>
+
+</body>
+</html>
