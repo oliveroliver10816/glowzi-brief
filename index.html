@@ -291,13 +291,67 @@ footer p{max-width:74ch}
       <li><strong>Are you comfortable pointing a domain at this advertiser</strong>, given the fake-GP ads, the Tesco impersonation and the Meta enforcement in DE/AT?</li>
       <li><strong>If we do build: high tier or low?</strong> $80 CPA at £69.90 entry, or $45 at £44.95. The high tier needs about 56% of the low tier's conversion rate to break even, and we have no conversion data on either. My lean is the low tier for cold organic traffic — and its checkout copy is the one that correctly matches the actual label.</li>
     </ol>
-    <p class="muted" style="font-size:15px;margin-top:26px">One more thing worth knowing: Lyvora — same operator, same checkout infrastructure — appears to have genuine search volume where Glowzi has none. I have a check running on whether it is the better target. If it is, the entire engine points at it with a one-line change.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>08</span> The Lyvora question, answered</p>
+    <h2>Lyvora has the demand Glowzi lacks. It is still the wrong target.</h2>
+    <p class="lede">This page previously ended with a check running on Lyvora — the sister brand from the same Amsterdam operator. That check is finished, and the answer is no.</p>
+
+    <p><strong>The good news first, because it is real.</strong> Lyvora passes the exact gate Glowzi failed. Four countries clear Google's worldwide interest floor — <strong>Denmark 100, Norway 90, Sweden 20, UK 10</strong> — where Glowzi cleared none. Typing the bare brand returns <strong>Lyvora as the first suggestion in eight of nine countries</strong>, with real native buyer vocabulary behind it: <em>anmeldelse, kapsler, virker det, kosttilskud, bluff, avis</em>. Glowzi returned nothing like that anywhere. And the payout is better — <strong>$75 a sale against Glowzi's $45</strong>, with $100 on the German high tier.</p>
+
+    <p>Then five things stop it.</p>
+
+    <div class="gate">
+      <div><h3>We are not approved, and have no tracking link</h3><p>All seven Lyvora offers sit at <em>require approval</em> with an empty tracking URL, where all fourteen Glowzi offers carry a live one. This cannot start with a code change — it starts with an email to the account manager, which I have not sent.</p></div>
+      <div class="tag fail">Blocker</div>
+    </div>
+    <div class="gate">
+      <div><h3>The name is already burned</h3><p>Google's own AI Overview in Sweden answers <em>lyvora bluff</em> by calling the brand <strong>"en omfattande bluff"</strong>, naming three hijacked Swedish TV personalities, and telling readers to block their card and file a police report — citing Aftonbladet and Dagens Nyheter. Its UK AI Overview separately reports <strong>"significant consumer complaints… misleading subscription models, hidden fees."</strong> Two Lyvora sites publish fake TV endorsements outright — <em>Dragons Den</em> in the UK, <em>Løvens Hule</em> in Denmark. And the highest-ranking "Lyvora" page on Trustpilot is a <strong>2.3</strong> carrying deepfake allegations about Prof Sir Robert Winston. Glowzi's equivalent surfaces are all still clean.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Demand and opportunity never meet in the same country</h3><p>The only country with a clean, buildable SERP is <strong>Germany</strong> — no negative content, no ads, real pharmacy stock at DocMorris and medpex. German Lyvora search demand is <strong>zero, reproduced across four independent pulls</strong>. Everywhere the demand exists, the SERP is closing.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>Somebody is already paying for the exact pages we would build</h3><p>Only two of the twenty-five queries carry ads at all, and <span class="muted">primeselectreviews.shop</span> holds three of the four slots — <em>"Er Lyvora Svindel?"</em> — with separate landing pages for Denmark and Norway. That is our best page type, in our two best markets. Unlike Glowzi's competitor, this one is buying traffic that actually exists.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+    <div class="gate">
+      <div><h3>It is not the same product, and not the same map</h3><p>Lyvora is <strong>berberine and chromium capsules for blood-sugar balance</strong>, aimed at women during and after menopause — not a weight-loss drink. There is <strong>no Netherlands offer and no France offer</strong>. The engine does not re-point with a one-line change; the prices, ingredients and two of the target countries all have to go.</p></div>
+      <div class="tag fail">Fail</div>
+    </div>
+
+    <p style="margin-top:26px">One more wrinkle: <strong>three different formulations ship under the "Lyvora" name</strong> — the UK Amazon listing, the German "Forte" pack at DocMorris, and the funnel's own bottle all list different ingredients. Any honest page would have to be written against whichever pack the reader can actually buy.</p>
+
+    <p>And one thing I found late that outranks most of the above in importance: Trustpilot's own "people also looked at" panel, on the Lyvora page a journalist would land on, links to <strong>fitsmart.io — rated 1.3 out of 5 across 357 reviews</strong>. That is roughly forty times the complaint volume of every Lyvora and Glowzi profile combined. I have <em>not</em> established that this is the same FitSmart as our merchant of record — but our advertiser's own checkout page carries three <span class="muted">@fitsmart.io</span> staff email addresses in its payload, so it is unlikely to be a coincidence. <strong>Worth resolving before either brand goes further.</strong></p>
+
+    <p><strong>What this does prove is that the gate works.</strong> It rejected RetaFit, rejected Glowzi seven out of seven, and passed Lyvora in Denmark and Norway. It is discriminating, not just negative — and the autocomplete version separated the two brands in a single request per country. That is now the first filter on every offer we look at.</p>
+
+    <p class="muted" style="font-size:15px">If you want Lyvora anyway — and the $75 payout is a fair reason to — the honest version is <strong>Denmark only, low tier, offer 238</strong>, after the approval email and with the Swedish market ruled out entirely. Size it small: Denmark's signal is the best available, but it is thin enough that repeat measurements returned different days. I would still rather spend the same week on Path C.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="sect-label"><span>09</span> Housekeeping</p>
+    <h2>One safety check I owed you, now closed.</h2>
+    <p>The German consumer authority's fake-advertising list is our agreed stop trigger — a listing there names both the brand and the shop domain, and it is what burned Oz+ and Ozalyn. That check had been failing silently against a bot wall. It is now done properly.</p>
+    <ul>
+      <li><strong>Neither Glowzi nor Lyvora nor the operator FitSmart appears on either list</strong> — zero mentions across both pages, cross-checked against Google. The trigger has not fired.</li>
+      <li><strong>Oz+, Ozalyn and GLPura are all still listed.</strong></li>
+      <li>The URLs we had on file for those two pages were wrong and had been quietly 404ing. Corrected, with a working capture method, so next month's check takes minutes.</li>
+    </ul>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <p>Every figure on this page came from a live API or SERP queried on 20 July 2026 — Google Trends and autocomplete over residential exits, Search Console across five properties, the Everflow affiliate API, and geo-accurate SERPs in all seven markets. Nothing is estimated. The demand finding was verified by an independent agent that reproduced it from scratch without seeing the original work.</p>
+    <p>The Lyvora section added later the same day rests on a further 25 geo-accurate SERPs across five markets, 252 autocomplete probes, primary Trustpilot and ScamAdviser captures, nine consumer authorities, and a 23-domain ownership sweep — four independent agents, then an adversarial fact-check that found and corrected eighteen errors before you saw this. Where a page could not be captured, it is recorded as unmeasured rather than clean: the Swedish pharmacy query and the German <em>lyvora test</em> query were never retrieved, three of the nine Trustpilot reviews are in languages we did not pull, and Reddit is not reachable from this environment.</p>
   </div>
 </footer>
 
